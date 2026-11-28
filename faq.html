@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsKino | FAQ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/logo/inskino-logo-icon.svg" type="image/svg+xml">
+</head>
+<body> 
+
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        <img src="assets/logo/inskino-logo.svg" height="50" alt="InsKino Logo" class="brand-logo">
+        
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="discover.html">Discover</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="tv-shows.html">TV Shows</a></li>
+        <li><a href="about.html">About</a></li>
+
+        <span class="nav-indicator"></span>
+    </ul>
+
+    <div class="nav-actions">
+        <form class="search-form" action="movies.html" method="GET">
+            <input
+                type="search"
+                name="q"
+                placeholder="Search movies, actors..."
+                aria-label="Search movies and actors"
+            >
+            <button type="submit" aria-label="Search">
+                <span>⌕</span>
+            </button>
+        </form>
+
+        <a href="login.html" class="login-btn">Sign In</a>
+        <a href="register.html" class="register-btn">Join InsKino</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+
+
+<!-- =========================================
+     INSKINO FAQ PAGE
+========================================= -->
+
+<main class="faq-page">
+
+    <!-- FAQ HERO -->
+    <section class="faq-hero">
+
+        <div class="faq-hero-content">
+
+            <span class="faq-eyebrow">
+                ✦ INSKINO HELP CENTER
+            </span>
+
+            <h1>
+                Got questions?
+                <span>We've got answers.</span>
+            </h1>
+
+            <p>
+                Everything you need to know about InsKino,
+                discovering movies and getting the most
+                out of your cinema experience.
+            </p>
+
+            <!-- FAQ SEARCH -->
+            <div class="faq-search">
+
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    id="faqSearch"
+                    placeholder="Search frequently asked questions..."
+                    aria-label="Search frequently asked questions"
+                >
+
+                <span class="faq-search-shortcut">FAQ</span>
+
+            </div>
+
+        </div>
+
+        <div class="faq-hero-decoration">
+            <span>?</span>
+            <span class="faq-decoration-star">✦</span>
+        </div>
+
+    </section>
+
+
+    <!-- FAQ CONTENT -->
+    <section class="faq-content">
+
+        <!-- SECTION HEADING -->
+        <div class="faq-heading">
+
+            <div>
+                <span class="faq-section-label">
+                    NEED SOME HELP?
+                </span>
+
+                <h2>Frequently Asked Questions</h2>
+
+                <p>
+                    Browse our most common questions
+                    or search for something specific.
+                </p>
+            </div>
+
+            <div class="faq-count" id="faqCount">
+                12 QUESTIONS
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORY FILTERS -->
+        <div class="faq-categories">
+
+            <button class="faq-category active"
+                    data-category="all"
+                    aria-pressed="true">
+                All Questions
+            </button>
+
+            <button class="faq-category"
+                    data-category="general"
+                    aria-pressed="false">
+                General
+            </button>
+
+            <button class="faq-category"
+                    data-category="movies"
+                    aria-pressed="false">
+                Movies & Discovery
+            </button>
+
+            <button class="faq-category"
+                    data-category="account"
+                    aria-pressed="false">
+                Accounts
+            </button>
+
+            <button class="faq-category"
+                    data-category="features"
+                    aria-pressed="false">
+                Features
+            </button>
+
+            <button class="faq-category"
+                    data-category="project"
+                    aria-pressed="false">
+                The Project
+            </button>
+
+        </div>
+
+
+        <!-- FAQ QUESTIONS -->
+        <div class="faq-groups" id="faqGroups">
+
+
+            <!-- GENERAL -->
+            <div class="faq-group" data-category="general">
+
+                <div class="faq-group-heading">
+
+                    <span class="faq-group-icon">✦</span>
+
+                    <div>
+                        <h3>General Questions</h3>
+                        <p>Get to know InsKino.</p>
+                    </div>
+
+                </div>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>What is InsKino?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            InsKino is a movie discovery and
+                            rating platform designed for cinema
+                            enthusiasts. Its goal is to bring movie
+                            exploration, personal ratings, reviews
+                            and watchlists together in one place.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>What makes InsKino different?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            InsKino aims to combine a simple,
+                            user-friendly interface with the features
+                            movie lovers enjoy: discovering films,
+                            sharing opinions, organizing watchlists
+                            and keeping track of their cinema journey.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>Is InsKino a movie streaming platform?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            No. InsKino focuses on movie discovery,
+                            information, ratings and reviews.
+                            It is not designed to host or stream
+                            full-length movies.
+                        </p>
+                    </div>
+
+                </details>
+
+            </div>
+
+
+            <!-- MOVIES AND DISCOVERY -->
+            <div class="faq-group" data-category="movies">
+
+                <div class="faq-group-heading">
+
+                    <span class="faq-group-icon">🎬</span>
+
+                    <div>
+                        <h3>Movies & Discovery</h3>
+                        <p>Everything about exploring cinema.</p>
+                    </div>
+
+                </div>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>How can I discover movies?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            You can explore the Movies section to
+                            browse the available movie catalogue.
+                            The planned discovery experience includes
+                            searching by title, filtering by genre,
+                            selecting release years and sorting
+                            by ratings or popularity.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>Can I search for movies by genre?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            Yes. Genre-based exploration is part
+                            of the InsKino design. Planned categories
+                            include Action, Drama, Comedy, Sci-Fi,
+                            Thriller, Horror, Adventure and Animation.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>Does InsKino include TV shows?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            Yes. InsKino is planned to cover both
+                            movies and TV shows, giving users a
+                            place to explore different types of
+                            entertainment.
+                        </p>
+                    </div>
+
+                </details>
+
+            </div>
+
+
+            <!-- ACCOUNTS -->
+            <div class="faq-group" data-category="account">
+
+                <div class="faq-group-heading">
+
+                    <span class="faq-group-icon">♙</span>
+
+                    <div>
+                        <h3>Accounts & Registration</h3>
+                        <p>Information about user accounts.</p>
+                    </div>
+
+                </div>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>Do I need an account to use InsKino?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            Public catalogue pages are designed
+                            to be accessible without registration.
+                            Account-based features, such as personal
+                            watchlists and reviews, are planned for
+                            registered users.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>How can I create an account?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            You can find the registration interface
+                            through the Join InsKino button.
+                            Full account creation and authentication
+                            will become available once the PHP and
+                            MySQL backend has been implemented.
+                        </p>
+                    </div>
+
+                </details>
+
+            </div>
+
+
+            <!-- FEATURES -->
+            <div class="faq-group" data-category="features">
+
+                <div class="faq-group-heading">
+
+                    <span class="faq-group-icon">★</span>
+
+                    <div>
+                        <h3>Platform Features</h3>
+                        <p>What you can expect from InsKino.</p>
+                    </div>
+
+                </div>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>Can I rate and review movies?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            User ratings and written reviews are
+                            planned features of InsKino. They will
+                            allow users to share their opinions
+                            and express what they think about
+                            individual movies.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>Can I create my own watchlist?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            A personal watchlist is part of the
+                            planned platform functionality.
+                            It will allow registered users to
+                            organize movies they want to watch.
+                        </p>
+                    </div>
+
+                </details>
+
+            </div>
+
+
+            <!-- PROJECT -->
+            <div class="faq-group" data-category="project">
+
+                <div class="faq-group-heading">
+
+                    <span class="faq-group-icon">⌘</span>
+
+                    <div>
+                        <h3>About the Project</h3>
+                        <p>Learn more about the development.</p>
+                    </div>
+
+                </div>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>Who is developing InsKino?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            InsKino is being developed collaboratively
+                            by Muhamet Maliqi and Premtim Ahmeti as
+                            a web development project.
+                        </p>
+
+                        <p>
+                            Visit our <a href="about.html">About Us</a>
+                            page to learn more about the team.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>Which technologies are used?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            The project uses HTML5, CSS3 and
+                            JavaScript for the frontend, with PHP
+                            and MySQL planned for server-side
+                            functionality and database management.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        <span>Is InsKino fully developed yet?</span>
+                        <span class="faq-toggle">+</span>
+                    </summary>
+
+                    <div class="faq-answer">
+                        <p>
+                            No. InsKino is currently in its
+                            development phase. The frontend layouts
+                            and initial interface components are
+                            being prepared. Backend integration,
+                            database functionality and additional
+                            features are planned for upcoming
+                            development stages.
+                        </p>
+                    </div>
+
+                </details>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- NO SEARCH RESULTS -->
+        <div class="faq-empty" id="faqEmpty" hidden>
+
+            <span>⌕</span>
+
+            <h3>No answers found.</h3>
+
+            <p>
+                Try another search term or choose a
+                different category.
+            </p>
+
+            <button type="button" id="faqReset">
+                Show all questions
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="faq-contact">
+
+        <div class="faq-contact-symbol">
+            ✉
+        </div>
+
+        <div class="faq-contact-content">
+
+            <span class="faq-section-label">
+                STILL NEED HELP?
+            </span>
+
+            <h2>Can't find your answer?</h2>
+
+            <p>
+                Have a question, suggestion or feedback
+                about InsKino? Get in touch with our
+                development team.
+            </p>
+
+        </div>
+
+        <a href="contact.html" class="faq-contact-button">
+            Contact Us →
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- BRAND SECTION -->
+        <div class="footer-brand">
+
+            <a href="index.html" class="brand">
+                
+                <img src="assets/logo/inskino-logo.svg" height="50" alt="InsKino Logo" class="brand-logo">
+
+            </a>
+
+            <p>
+                Your personal space for discovering,
+                rating and reviewing the world of cinema.
+            </p>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+
+        </div>
+
+
+        <!-- EXPLORE LINKS -->
+        <div class="footer-column">
+
+            <h3>Explore</h3>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="discover.html">Discover</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="tv-shows.html">TV Shows</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- ACCOUNT LINKS -->
+        <div class="footer-column">
+
+            <h3>My Account</h3>
+
+            <ul>
+                <li><a href="login.html">Sign In</a></li>
+                <li><a href="register.html">Create Account</a></li>
+                <li><a href="watchlist.html">My Watchlist</a></li>
+                <li><a href="profile.html">My Profile</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- SUPPORT LINKS -->
+        <div class="footer-column">
+
+            <h3>Information</h3>
+
+            <ul>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER BOTTOM -->
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="currentYear"></span> InsKino.
+            All rights reserved.
+        </p>
+
+        <p class="footer-tagline">
+            MADE FOR MOVIE LOVERS <span>✦</span>
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>

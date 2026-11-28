@@ -439,3 +439,146 @@ initializeCatalogue({
     resetId: "resetTvShowSearch",
     itemLabel: "TV shows"
 });
+
+/* =========================================
+   INSKINO FAQ FUNCTIONALITY
+========================================= */
+
+const faqSearch = document.getElementById("faqSearch");
+
+if (faqSearch) {
+
+    const faqGroups = document.querySelectorAll(".faq-group");
+    const faqItems = document.querySelectorAll(".faq-item");
+    const faqCategories = document.querySelectorAll(".faq-category");
+
+    const faqCount = document.getElementById("faqCount");
+    const faqEmpty = document.getElementById("faqEmpty");
+
+    const faqReset = document.getElementById("faqReset");
+
+    let activeCategory = "all";
+
+
+    // FILTER FAQ QUESTIONS
+    function updateFAQ() {
+
+        const searchValue = faqSearch.value
+            .trim()
+            .toLowerCase();
+
+        let visibleCount = 0;
+
+        faqGroups.forEach(group => {
+
+            const category = group.dataset.category;
+
+            const matchesCategory =
+                activeCategory === "all" ||
+                category === activeCategory;
+
+            let visibleInGroup = 0;
+
+            group.querySelectorAll(".faq-item").forEach(item => {
+
+                const question = item.querySelector("summary")
+                    .textContent.toLowerCase();
+
+                const answer = item.querySelector(".faq-answer")
+                    .textContent.toLowerCase();
+
+                const matchesSearch =
+                    question.includes(searchValue) ||
+                    answer.includes(searchValue);
+
+                const isVisible =
+                    matchesCategory && matchesSearch;
+
+                item.hidden = !isVisible;
+
+                if (isVisible) {
+                    visibleInGroup++;
+                    visibleCount++;
+                }
+
+            });
+
+            // Hide empty categories
+            group.hidden = visibleInGroup === 0;
+
+        });
+
+
+        // UPDATE QUESTION COUNTER
+        faqCount.textContent =
+            `${visibleCount} ${visibleCount === 1 ? "QUESTION" : "QUESTIONS"}`;
+
+
+        // SHOW EMPTY STATE
+        faqEmpty.hidden = visibleCount !== 0;
+
+    }
+
+
+    // CATEGORY BUTTONS
+    faqCategories.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            activeCategory = button.dataset.category;
+
+            faqCategories.forEach(categoryButton => {
+
+                const isActive = categoryButton === button;
+
+                categoryButton.classList.toggle("active", isActive);
+
+                categoryButton.setAttribute(
+                    "aria-pressed",
+                    String(isActive)
+                );
+
+            });
+
+            updateFAQ();
+
+        });
+
+    });
+
+
+    // LIVE SEARCH
+    faqSearch.addEventListener("input", updateFAQ);
+
+
+    // RESET ALL FILTERS
+    function resetFAQ() {
+
+        faqSearch.value = "";
+
+        activeCategory = "all";
+
+        faqCategories.forEach(button => {
+
+            const isActive = button.dataset.category === "all";
+
+            button.classList.toggle("active", isActive);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isActive)
+            );
+
+        });
+
+        updateFAQ();
+
+    }
+
+    faqReset.addEventListener("click", resetFAQ);
+
+
+    // INITIALIZE
+    updateFAQ();
+
+}
