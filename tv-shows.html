@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Shows | InsKino</title>
+    <link rel="stylesheet" href="style.css">    
+    <link rel="icon" href="assets/logo/inskino-logo-icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+    <!-- navbar -->
+    <nav class="navbar">
+    <a href="index.html" class="brand">
+        <img src="assets/logo/inskino-logo.svg" height="50" alt="InsKino Logo" class="brand-logo">
+        
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="discover.html">Discover</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="tv-shows.html">TV Shows</a></li>
+        <li><a href="about.html">About</a></li>
+
+        <span class="nav-indicator"></span>
+    </ul>
+
+    <div class="nav-actions">
+        <form class="search-form" action="tv-shows.html" method="GET">
+            <input
+                type="search"
+                name="q"
+                placeholder="Search TV shows, actors..."
+                aria-label="Search TV shows and actors"
+            >
+            <button type="submit" aria-label="Search">
+                <span>⌕</span>
+            </button>
+        </form>
+
+        <a href="login.html" class="login-btn">Sign In</a>
+        <a href="register.html" class="register-btn">Join InsKino</a>
+    </div>
+
+
+</nav>
+    <!-- navbar -->
+
+    <main class="tv-shows-page">
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="tv-shows-intro">
+
+        <div class="tv-shows-intro-content">
+
+            <span class="tv-shows-eyebrow">
+                ✦ THE INSKINO COLLECTION
+            </span>
+
+            <h1>
+                Find your next
+                <span>favorite TV show.</span>
+            </h1>
+
+            <p>
+                From timeless classics to the latest releases,
+                explore TV shows worth watching, rating and remembering.
+            </p>
+
+        </div>
+
+        <div class="tv-shows-intro-decoration">
+            <span>EXPLORE.</span>
+            <span>DISCOVER.</span>
+            <span>REMEMBER.</span>
+        </div>
+
+    </section>
+
+
+    <!-- TV SHOW CATALOGUE -->
+    <section class="tv-shows-catalog">
+
+        <!-- FILTER SIDEBAR -->
+        <aside class="tv-shows-sidebar">
+
+            <div class="filter-heading">
+                <h2>Filters</h2>
+
+                <button type="button" id="clearFilters">
+                    Clear all
+                </button>
+            </div>
+
+
+            <!-- GENRE FILTER -->
+            <div class="filter-group">
+
+                <h3>Genres</h3>
+
+                <div class="genre-filters">
+
+                    <button class="genre-filter active"
+                            data-genre="all"
+                            aria-pressed="true">
+                        All TV Shows
+                    </button>
+
+                    <button class="genre-filter"
+                            data-genre="action"
+                            aria-pressed="false">
+                        Action
+                    </button>
+
+                    <button class="genre-filter"
+                            data-genre="drama"
+                            aria-pressed="false">
+                        Drama
+                    </button>
+
+                    <button class="genre-filter"
+                            data-genre="comedy"
+                            aria-pressed="false">
+                        Comedy
+                    </button>
+
+                    <button class="genre-filter"
+                            data-genre="scifi"
+                            aria-pressed="false">
+                        Sci-Fi
+                    </button>
+
+                    <button class="genre-filter"
+                            data-genre="thriller"
+                            aria-pressed="false">
+                        Thriller
+                    </button>
+
+                    <button class="genre-filter"
+                            data-genre="horror"
+                            aria-pressed="false">
+                        Horror
+                    </button>
+
+                    <button class="genre-filter"
+                            data-genre="adventure"
+                            aria-pressed="false">
+                        Adventure
+                    </button>
+
+                    <button class="genre-filter"
+                            data-genre="animation"
+                            aria-pressed="false">
+                        Animation
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RELEASE YEAR -->
+            <div class="filter-group">
+
+                <h3>Release Year</h3>
+
+                <select id="yearFilter" class="filter-select">
+
+                    <option value="all">All Years</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                    <option value="2016">2016</option>
+                    <option value="2015">2015</option>
+                    <option value="2014">2014</option>
+                    <option value="2013">2013</option>
+                    <option value="2012">2012</option>
+                    <option value="2011">2011</option>
+                    <option value="2010">2010</option>
+                    <option value="2009">2009</option>
+                    <option value="2008">2008</option>
+                    <option value="2007">2007</option>
+                    <option value="2006">2006</option>
+                    <option value="2005">2005</option>
+                    <option value="2004">2004</option>
+                    <option value="2003">2003</option>
+                    <option value="2002">2002</option>
+                    <option value="2001">2001</option>
+                    <option value="2000">2000</option>
+                    <option value="1999">1999</option>
+                    <option value="1998">1998</option>
+                    <option value="1997">1997</option>
+                    <option value="1996">1996</option>
+                    <option value="1995">1995</option>
+                    <option value="1994">1994</option>
+                    <option value="1993">1993</option>
+                    <option value="1992">1992</option>
+                    <option value="1991">1991</option>
+                    <option value="1990">1990</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- RATING FILTER -->
+            <div class="filter-group">
+
+                <h3>Minimum Rating</h3>
+
+                <select id="ratingFilter" class="filter-select">
+
+                    <option value="0">Any Rating</option>
+                    <option value="7">7.0+</option>
+                    <option value="8">8.0+</option>
+                    <option value="9">9.0+</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- SIDEBAR INFORMATION -->
+            <div class="sidebar-note">
+
+                <span>✦</span>
+
+                <h3>Your cinema journey.</h3>
+
+                <p>
+                    Discover TV shows, build your watchlist
+                    and find stories worth remembering.
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- TV SHOW RESULTS -->
+        <section class="tv-shows-results">
+
+            <!-- RESULTS HEADER -->
+            <div class="tv-shows-results-header">
+
+                <div>
+                    <span class="section-label">
+                        YOUR TV SHOW LIBRARY
+                    </span>
+
+                    <h2>Explore TV Shows</h2>
+
+                    <p id="tvShowCount">
+                        Showing 8 TV shows
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND SORT -->
+            <div class="tv-shows-toolbar">
+
+                <div class="catalog-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="tvShowSearch"
+                        placeholder="Search TV shows..."
+                        aria-label="Search TV shows"
+                    >
+
+                </div>
+
+
+                <select id="sortTvShows" class="sort-select">
+
+                    <option value="popular">Sort: Popularity</option>
+                    <option value="rating">Highest Rated</option>
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="alphabetical">A - Z</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TV SHOW GRID -->
+            <div class="catalog-tv-show-grid" id="catalogTvShowGrid">
+
+
+                <!-- TV SHOW 1 -->
+                <article class="catalog-card"
+                         data-title="Breaking Bad"
+                         data-genres="action drama"
+                         data-year="2008"
+                         data-rating="8.8"
+                         data-popularity="1">
+
+                    <div class="catalog-poster">
+
+                        <img src="assets/posters/BreakingBad-Poster.jpg"
+                             alt="Breaking Bad poster">
+
+                        <span class="catalog-badge">
+                            INS KINO PICK
+                        </span>
+
+                        <a href="login.html"
+                           class="catalog-watchlist"
+                           aria-label="Sign in to add to watchlist">
+                            +
+                        </a>
+
+                    </div>
+
+                    <div class="catalog-info">
+
+                        <h3>Breaking Bad</h3>
+
+                        <p>2008 - 2013</p>
+                        <p>Episodes: 62</p>
+
+                        <div class="catalog-rating">
+                            <span>★ 8.8</span>
+                            <span>TV Show</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- TV SHOW 2 -->
+                <article class="catalog-card"
+                         data-title="Sopranos"
+                         data-genres="drama crime"
+                         data-year="1999"
+                         data-rating="8.6"
+                         data-popularity="2">
+
+                    <div class="catalog-poster">
+
+                        <img src="assets/posters/Sopranos-Poster.jpg"
+                             alt="Sopranos poster">
+
+                        <a href="login.html"
+                           class="catalog-watchlist"
+                           aria-label="Sign in to add to watchlist">
+                            +
+                        </a>
+
+                    </div>
+
+                    <div class="catalog-info">
+
+                        <h3>Sopranos</h3>
+
+                        <p>1999 - 2007</p>
+                        <p>Episodes: 86</p>
+
+                        <div class="catalog-rating">
+                            <span>★ 8.6</span>
+                            <span>TV Show</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- TV SHOW 3 -->
+                <article class="catalog-card"
+                         data-title="Bojack Horseman"
+                         data-genres="drama crime"
+                         data-year="2014"
+                         data-rating="8.7"
+                         data-popularity="3">
+
+                    <div class="catalog-poster">
+
+                        <img src="assets/posters/Bojack-Horseman-Poster.jpg"
+                             alt="Bojack Horseman poster">
+
+                        <a href="login.html"
+                           class="catalog-watchlist"
+                           aria-label="Sign in to add to watchlist">
+                            +
+                        </a>
+
+                    </div>
+
+                    <div class="catalog-info">
+
+                        <h3>Bojack Horseman</h3>
+
+                        <p>2014 - 2019</p>
+                        <p>Episodes: 76</p>
+
+                        <div class="catalog-rating">
+                            <span>★ 8.7</span>
+                            <span>TV Show</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- TV SHOW 4 -->
+                <article class="catalog-card"
+                         data-title="Steins;Gate"
+                         data-genres="drama crime"
+                         data-year="2011"
+                         data-rating="9.2"
+                         data-popularity="4">
+
+                    <div class="catalog-poster">
+
+                        <img src="assets/posters/steins-gate-poster.jpg"
+                             alt="Steins;Gate poster">
+
+                        <span class="catalog-badge">
+                            TRENDING
+                        </span>
+
+                        <a href="login.html"
+                           class="catalog-watchlist"
+                           aria-label="Sign in to add to watchlist">
+                            +
+                        </a>
+
+                    </div>
+
+                    <div class="catalog-info">
+
+                        <h3>Steins;Gate</h3>
+
+                        <p>2011 · Anime</p>
+                        <p>Episodes: 24</p>
+
+                        <div class="catalog-rating">
+                            <span>★ 9.2</span>
+                            <span>Anime</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- EMPTY RESULTS -->
+            <div class="no-tv-shows" id="noTvShows" hidden>
+
+                <span>⌕</span>
+
+                <h3>No TV shows found.</h3>
+
+                <p>
+                    Try changing your search or filter settings.
+                </p>
+
+                <button type="button" id="resetTvShowSearch">
+                    Reset Filters
+                </button>
+
+            </div>
+
+
+        </section>
+
+    </section>
+
+</main>
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- BRAND SECTION -->
+        <div class="footer-brand">
+
+            <a href="index.html" class="brand">
+                
+                <img src="assets/logo/inskino-logo.svg" height="50" alt="InsKino Logo" class="brand-logo">
+
+            </a>
+
+            <p>
+                Your personal space for discovering,
+                rating and reviewing the world of cinema.
+            </p>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+
+        </div>
+
+
+        <!-- EXPLORE LINKS -->
+        <div class="footer-column">
+
+            <h3>Explore</h3>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="discover.html">Discover</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="tv-shows.html">TV Shows</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- ACCOUNT LINKS -->
+        <div class="footer-column">
+
+            <h3>My Account</h3>
+
+            <ul>
+                <li><a href="login.html">Sign In</a></li>
+                <li><a href="register.html">Create Account</a></li>
+                <li><a href="watchlist.html">My Watchlist</a></li>
+                <li><a href="profile.html">My Profile</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- SUPPORT LINKS -->
+        <div class="footer-column">
+
+            <h3>Information</h3>
+
+            <ul>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER BOTTOM -->
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="currentYear"></span> InsKino.
+            All rights reserved.
+        </p>
+
+        <p class="footer-tagline">
+            MADE FOR MOVIE LOVERS <span>✦</span>
+        </p>
+
+    </div>
+
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

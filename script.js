@@ -284,212 +284,158 @@ if (top5Toggle && premtimTop5 && muhametTop5 && top5CreatorName) {
 }
 
 /* =========================================
-   INSKINO MOVIES CATALOGUE
+   INSKINO CATALOGUES
 ========================================= */
 
-const movieGrid = document.getElementById("catalogMovieGrid");
+function initializeCatalogue({
+    gridId,
+    searchId,
+    sortId,
+    countId,
+    emptyId,
+    resetId,
+    itemLabel
+}) {
+    const grid = document.getElementById(gridId);
 
-if (movieGrid) {
+    if (!grid) {
+        return;
+    }
 
-    const movieCards = Array.from(
-        movieGrid.querySelectorAll(".catalog-card")
-    );
-
-    const searchInput = document.getElementById("movieSearch");
-    const genreButtons = document.querySelectorAll(".genre-filter");
-
-    const yearFilter = document.getElementById("yearFilter");
-    const ratingFilter = document.getElementById("ratingFilter");
-
-    const sortSelect = document.getElementById("sortMovies");
-
-    const movieCount = document.getElementById("movieCount");
-    const noMovies = document.getElementById("noMovies");
-
-    const clearFilters = document.getElementById("clearFilters");
-    const resetMovieSearch = document.getElementById("resetMovieSearch");
+    const catalogue = grid.closest(".movies-catalog, .tv-shows-catalog");
+    const cards = Array.from(grid.querySelectorAll(".catalog-card"));
+    const searchInput = document.getElementById(searchId);
+    const genreButtons = catalogue.querySelectorAll(".genre-filter");
+    const yearFilter = catalogue.querySelector("#yearFilter");
+    const ratingFilter = catalogue.querySelector("#ratingFilter");
+    const sortSelect = document.getElementById(sortId);
+    const resultCount = document.getElementById(countId);
+    const emptyState = document.getElementById(emptyId);
+    const clearFilters = catalogue.querySelector("#clearFilters");
+    const resetSearch = document.getElementById(resetId);
 
     let activeGenre = "all";
 
-
-    // FILTER AND SORT MOVIES
-    function updateMovieCatalogue() {
-
-        const searchValue = searchInput.value
-            .trim()
-            .toLowerCase();
-
+    function updateCatalogue() {
+        const searchValue = searchInput.value.trim().toLowerCase();
         const selectedYear = yearFilter.value;
         const minimumRating = Number(ratingFilter.value);
+        const visibleCards = [];
 
-        let visibleMovies = [];
-
-        movieCards.forEach(movie => {
-
-            const title = movie.dataset.title.toLowerCase();
-
-            const genres = movie.dataset.genres.split(" ");
-
-            const year = movie.dataset.year;
-
-            const rating = Number(movie.dataset.rating);
+        cards.forEach(card => {
+            const title = card.dataset.title.toLowerCase();
+            const genres = card.dataset.genres.split(" ");
+            const year = card.dataset.year;
+            const rating = Number(card.dataset.rating);
 
             const matchesSearch =
                 title.includes(searchValue) ||
                 genres.some(genre => genre.includes(searchValue));
-
             const matchesGenre =
                 activeGenre === "all" ||
                 genres.includes(activeGenre);
-
             const matchesYear =
                 selectedYear === "all" ||
                 year === selectedYear;
-
-            const matchesRating =
-                rating >= minimumRating;
-
+            const matchesRating = rating >= minimumRating;
             const isVisible =
                 matchesSearch &&
                 matchesGenre &&
                 matchesYear &&
                 matchesRating;
 
-            movie.hidden = !isVisible;
+            card.hidden = !isVisible;
 
             if (isVisible) {
-                visibleMovies.push(movie);
+                visibleCards.push(card);
             }
-
         });
 
-
-        // SORT MOVIES
-        const sorting = sortSelect.value;
-
-        visibleMovies.sort((a, b) => {
-
-            switch (sorting) {
-
+        visibleCards.sort((a, b) => {
+            switch (sortSelect.value) {
                 case "rating":
                     return Number(b.dataset.rating) -
                            Number(a.dataset.rating);
-
                 case "newest":
                     return Number(b.dataset.year) -
                            Number(a.dataset.year);
-
                 case "oldest":
                     return Number(a.dataset.year) -
                            Number(b.dataset.year);
-
                 case "alphabetical":
-                    return a.dataset.title.localeCompare(
-                        b.dataset.title
-                    );
-
+                    return a.dataset.title.localeCompare(b.dataset.title);
                 default:
                     return Number(a.dataset.popularity) -
                            Number(b.dataset.popularity);
-
             }
-
         });
 
+        visibleCards.forEach(card => grid.appendChild(card));
 
-        // UPDATE GRID ORDER
-        visibleMovies.forEach(movie => {
-            movieGrid.appendChild(movie);
-        });
-
-
-        // UPDATE RESULTS COUNT
-        movieCount.textContent =
-            `Showing ${visibleMovies.length} of ${movieCards.length} movies`;
-
-
-        // EMPTY STATE
-        noMovies.hidden = visibleMovies.length !== 0;
-
+        resultCount.textContent =
+            `Showing ${visibleCards.length} of ${cards.length} ${itemLabel}`;
+        emptyState.hidden = visibleCards.length !== 0;
     }
 
-
-    // GENRE BUTTONS
     genreButtons.forEach(button => {
-
         button.addEventListener("click", () => {
-
             activeGenre = button.dataset.genre;
 
             genreButtons.forEach(item => {
-
                 const isActive = item === button;
 
                 item.classList.toggle("active", isActive);
-
-                item.setAttribute(
-                    "aria-pressed",
-                    String(isActive)
-                );
-
+                item.setAttribute("aria-pressed", String(isActive));
             });
 
-            updateMovieCatalogue();
-
+            updateCatalogue();
         });
-
     });
 
+    searchInput.addEventListener("input", updateCatalogue);
+    yearFilter.addEventListener("change", updateCatalogue);
+    ratingFilter.addEventListener("change", updateCatalogue);
+    sortSelect.addEventListener("change", updateCatalogue);
 
-    // SEARCH
-    searchInput.addEventListener("input", updateMovieCatalogue);
-
-
-    // YEAR FILTER
-    yearFilter.addEventListener("change", updateMovieCatalogue);
-
-
-    // RATING FILTER
-    ratingFilter.addEventListener("change", updateMovieCatalogue);
-
-
-    // SORTING
-    sortSelect.addEventListener("change", updateMovieCatalogue);
-
-
-    // RESET FILTERS
     function resetFilters() {
-
         searchInput.value = "";
         yearFilter.value = "all";
         ratingFilter.value = "0";
         sortSelect.value = "popular";
-
         activeGenre = "all";
 
         genreButtons.forEach(button => {
-
             const isActive = button.dataset.genre === "all";
 
             button.classList.toggle("active", isActive);
-
-            button.setAttribute(
-                "aria-pressed",
-                String(isActive)
-            );
-
+            button.setAttribute("aria-pressed", String(isActive));
         });
 
-        updateMovieCatalogue();
-
+        updateCatalogue();
     }
 
     clearFilters.addEventListener("click", resetFilters);
+    resetSearch.addEventListener("click", resetFilters);
 
-    resetMovieSearch.addEventListener("click", resetFilters);
-
-
-    // INITIALIZE
-    updateMovieCatalogue();
-
+    updateCatalogue();
 }
+
+initializeCatalogue({
+    gridId: "catalogMovieGrid",
+    searchId: "movieSearch",
+    sortId: "sortMovies",
+    countId: "movieCount",
+    emptyId: "noMovies",
+    resetId: "resetMovieSearch",
+    itemLabel: "movies"
+});
+
+initializeCatalogue({
+    gridId: "catalogTvShowGrid",
+    searchId: "tvShowSearch",
+    sortId: "sortTvShows",
+    countId: "tvShowCount",
+    emptyId: "noTvShows",
+    resetId: "resetTvShowSearch",
+    itemLabel: "TV shows"
+});
